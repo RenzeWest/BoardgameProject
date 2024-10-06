@@ -1,0 +1,29 @@
+﻿using BoardgameProject.Domain.Enumerations;
+using System.ComponentModel.DataAnnotations;
+
+namespace BoardgameProject.Domain.Models
+{
+    public class User
+    {
+        [Key]
+        public int UserId { get; set; }
+        public string FirstName { get; set; } = null!;
+        public string LastName { get; set; } = null!;
+        public Gender gender { get; set; }
+        public string Street { get; set; } = null!;
+        public int HouseNumber { get; set; }
+        public string City { get; set; } = null!;
+        public DateTime DateOfBirth { get; set; }
+        public bool IsLactoseFree { get; set; }
+        public bool IsVegan { get; set; }
+        public bool IsNutFree { get; set; }
+        public bool IsAlcoholFree { get; set; }
+
+        // References
+        public ICollection<GameNight> Enrollements { get; set; } = new List<GameNight>();
+        public ICollection<GameNight> OrganisedGameNights { get; set; } = new List<GameNight>();
+        public ICollection<Review> RecievedReviews { get; set; } = new List<Review>();
+        public ICollection<Review> WritenReviews { get; set; } = new List<Review>();
+
+    }
+}
