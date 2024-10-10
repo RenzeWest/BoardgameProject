@@ -1,8 +1,15 @@
-﻿@{
+﻿@model IEnumerable<BoardgameProject.Domain.Models.User>
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center container row p-2">
+    <label class="col mx-2" for="usersSelector">Select a user to login:</label>
+    <select class="form-select col mx-2" id="usersSelector" name="users">
+        @foreach (BoardgameProject.Domain.Models.User u in Model!)
+        {
+            <option value="@u.UserId">@u.FirstName @u.LastName</option>
+        }
+    </select>
+    <button class="btn btn-primary col mx-2">Doorgaan</button>
 </div>

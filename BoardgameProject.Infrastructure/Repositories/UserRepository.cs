@@ -14,9 +14,9 @@ namespace BoardgameProject.Infrastructure.Repositories
             return _databaseContext.Users;
         }
 
-        public IEnumerable<User> GetUserById(int userID)
+        public User GetUserById(int userId)
         {
-            throw new NotImplementedException();
+            return _databaseContext.Users.Where(u => u.UserId == userId).FirstOrDefault();
         }
     }
 }

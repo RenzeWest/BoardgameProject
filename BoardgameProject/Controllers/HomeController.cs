@@ -21,9 +21,7 @@ namespace BoardgameProject.Controllers
         {
             var users = _userRepository.GetAllUsers();
 
-            foreach (User user in users) Console.WriteLine("UserId: {0}\nVoornaam: {1}\nAchternaam: {2}", user.UserId, user.FirstName, user.LastName);
-
-            return View();
+            return View(users);
         }
 
         public IActionResult Privacy()
