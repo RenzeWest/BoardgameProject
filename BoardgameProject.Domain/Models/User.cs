@@ -1,5 +1,6 @@
 ﻿using BoardgameProject.Domain.Enumerations;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BoardgameProject.Domain.Models
 {
@@ -20,9 +21,11 @@ namespace BoardgameProject.Domain.Models
         public bool IsAlcoholFree { get; set; }
 
         // References
-        public ICollection<GameNight> Enrollements { get; set; } = new List<GameNight>();
+        public ICollection<GameNightEnrollement> Enrollments { get; set; } = new List<GameNightEnrollement>();
         public ICollection<GameNight> OrganisedGameNights { get; set; } = new List<GameNight>();
+        [InverseProperty("LeftOnUser")]
         public ICollection<Review> RecievedReviews { get; set; } = new List<Review>();
+        [InverseProperty("WritenBy")]
         public ICollection<Review> WritenReviews { get; set; } = new List<Review>();
 
     }

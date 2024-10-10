@@ -1,7 +1,18 @@
+using BoardgameProject.Infrastructure;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+var connection = builder.Configuration.GetValue<string>("ConnectionStringAzureSQL");
+
+builder.Services.AddDbContext<DatabaseContext>(options =>
+    options.UseSqlServer(connection, sqlOptions =>
+    {
+        sqlOptions.MigrationsHistoryTable("EFMigrationHistory", DatabaseContext.SQL_SCHEMA);
+    }));
 
 var app = builder.Build();
 

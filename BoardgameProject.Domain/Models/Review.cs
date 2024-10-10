@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BoardgameProject.Domain.Models
 {
@@ -6,7 +7,7 @@ namespace BoardgameProject.Domain.Models
     {
         [Key]
         public int ReviewId { get; set; }
-        public string MyProperty { get; set; } = null!; 
+        public string ReviewText { get; set; } = null!; 
         public int RatingScore { get; set; }
 
         // References

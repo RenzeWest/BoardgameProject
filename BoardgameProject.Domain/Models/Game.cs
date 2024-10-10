@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using BoardgameProject.Domain.Enumerations;
+using System.ComponentModel.DataAnnotations;
 
 namespace BoardgameProject.Domain.Models
 {
@@ -8,10 +9,10 @@ namespace BoardgameProject.Domain.Models
         public int GameId { get; set; }
         public string Name { get; set; } = null!;
         public string Description { get; set; } = null!;
-        public string Genre { get; set; } = null!;
+        public Genre Genre { get; set; }
         public bool IsEightteenPlus { get; set; }
         public string FotoUrl { get; set; } = null!;
-        public string TypeOfGame { get; set; } = null!;
+        public GameType TypeOfGame { get; set; }
 
         // References
         public ICollection<GameNight> PlayedAt { get; set; } = new List<GameNight>();
