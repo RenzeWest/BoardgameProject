@@ -1,13 +1,16 @@
 ﻿using BoardgameProject.Domain.Enumerations;
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BoardgameProject.Domain.Models
 {
+    [Index(nameof(EmailAddress), IsUnique = true)]
     public class User
     {
         [Key]
         public int UserId { get; set; }
+        public string EmailAddress { get; set; } = null!;
         public string FirstName { get; set; } = null!;
         public string LastName { get; set; } = null!;
         public Gender gender { get; set; }
