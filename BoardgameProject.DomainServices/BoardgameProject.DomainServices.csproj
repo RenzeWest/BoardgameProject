@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\BoardgameProject.Domain\BoardgameProject.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

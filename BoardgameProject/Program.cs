@@ -1,4 +1,6 @@
+using BoardgameProject.DomainServices;
 using BoardgameProject.Infrastructure;
+using BoardgameProject.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,6 +8,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+// Get the secret connection string
 var connection = builder.Configuration.GetValue<string>("ConnectionStringAzureSQL");
 
 builder.Services.AddDbContext<DatabaseContext>(options =>
