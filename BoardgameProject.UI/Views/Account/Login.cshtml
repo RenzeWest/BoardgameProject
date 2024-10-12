@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Login Pagina";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BoardgameProject</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BoardgameProject.styles.css" asp-append-version="true" />
+    <script src="~/js/FancyJS.js"></script>
+</head>
+<body class="container mt-4">
+    
+    <main role="main" class="pb-3">
+        <div class="w-50 mx-auto">
+            <div class="w-75 container border p-3 rounded">
+                <div class="p-4">
+                    <img class="rounded img-fluid mx-auto d-block"
+                         src="https://www.firstbenefits.org/wp-content/uploads/2017/10/placeholder.png"
+                         alt="Logo site bordspellen avond">
+                </div>
+                <hr>
+                <div class="px-2">
+                    <h1 class="text-center">Login om door te gaan!</h1>
+                    <form action="/action_page.php">
+                        <div class="mb-3 mt-3 form-floating">
+                            <input type="email" class="form-control" id="emailadres" placeholder="Vul hier uw emailadres in..." name="email">
+                            <label for="emailadres" class="form-label">Emailadres:</label>
+                        </div>
+                        <div class="mb-3 form-floating">
+                            <input type="password" class="form-control" id="wachtwoord" placeholder="Vul hier uw wachtwoord in..." name="wachtwoord">
+                            <label for="wachtwoord" class="form-label">Wachtwoord:</label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <label class="form-check-label">
+                                <input class="form-check-input" type="checkbox" name="toonWachtwoord" onchange="ShowPassword('wachtwoord')"> Toon wachtwoord
+                            </label>
+                        </div>
+                        <hr>
+                        <button type="submit" class="btn btn-primary w-75 mx-auto d-block">Inloggen</button>
+                        <a type="button" asp-action="Register" class="btn btn-light btn-outline-secondary w-75 mx-auto my-2 d-block">Nieuw account aanmaken</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
