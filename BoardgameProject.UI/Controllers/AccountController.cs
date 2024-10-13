@@ -26,7 +26,11 @@ namespace BoardgameProject.UI.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public IActionResult Login() => View();
+        public IActionResult Login(string? EmailAddress)
+        {
+            Console.WriteLine(EmailAddress);
+            return View();
+        }
 
         [HttpPost]
         [AllowAnonymous]
@@ -126,7 +130,7 @@ namespace BoardgameProject.UI.Controllers
 
                     _userRepository.AddUser(newUser);
 
-                    return RedirectToAction(nameof(Login));
+                    return RedirectToAction(nameof(Login), new { EmailAddress = newUser.EmailAddress});
 
                 }
 
