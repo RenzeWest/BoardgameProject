@@ -1,6 +1,8 @@
 using BoardgameProject.DomainServices;
 using BoardgameProject.Infrastructure;
+using BoardgameProject.Infrastructure.Data;
 using BoardgameProject.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +21,35 @@ builder.Services.AddDbContext<DatabaseContext>(options =>
         sqlOptions.MigrationsHistoryTable("EFMigrationHistory", DatabaseContext.SQL_SCHEMA);
     }));
 
+builder.Services.AddDbContext<IdentityDatabaseContext>(
+    options =>
+    {
+        options.UseSqlServer(connection, sqlOptions =>
+        {
+            sqlOptions.MigrationsHistoryTable("EFMigrationHistory", IdentityDatabaseContext.SQL_SCHEMA);
+        });
+    });
+
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+    options.SignIn.RequireConfirmedPhoneNumber = false;
+
+    // Password settings
+    options.Password.RequireDigit = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireNonAlphanumeric = true;
+    options.Password.RequiredLength = 5;
+})
+.AddRoles<IdentityRole>()
+.AddEntityFrameworkStores<IdentityDatabaseContext>()
+.AddDefaultTokenProviders();
+
+// Auth Middleware
+builder.Services.AddAuthentication();
+builder.Services.AddAuthorization();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -26,10 +57,12 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
 }
+
 app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

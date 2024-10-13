@@ -18,7 +18,7 @@ namespace BoardgameProject.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("MainSchema")
-                .HasAnnotation("ProductVersion", "8.0.8")
+                .HasAnnotation("ProductVersion", "8.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -173,8 +173,8 @@ namespace BoardgameProject.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("DateOfBirth")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
 
                     b.Property<string>("EmailAddress")
                         .IsRequired()
@@ -184,8 +184,15 @@ namespace BoardgameProject.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Gender")
+                        .HasColumnType("int");
+
                     b.Property<int>("HouseNumber")
                         .HasColumnType("int");
+
+                    b.Property<string>("IdentityKey")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<bool>("IsAlcoholFree")
                         .HasColumnType("bit");
@@ -207,12 +214,12 @@ namespace BoardgameProject.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("gender")
-                        .HasColumnType("int");
-
                     b.HasKey("UserId");
 
                     b.HasIndex("EmailAddress")
+                        .IsUnique();
+
+                    b.HasIndex("IdentityKey")
                         .IsUnique();
 
                     b.ToTable("Users", "MainSchema");

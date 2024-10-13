@@ -7,6 +7,7 @@
 }
 function CheckDateIsOverEightteen(inputId, alcoholFieldId) {
 
+    console.log("Ran")
     const inputDate = document.getElementById(inputId).value;
     const alcoholField = document.getElementById(alcoholFieldId);
     const currentDate = new Date();
@@ -15,12 +16,14 @@ function CheckDateIsOverEightteen(inputId, alcoholFieldId) {
     if (currentDate.getFullYear() - parseInt(inputDate.split("-")[0]) < 18) isOldEnough = false;
     else if ((currentDate.getFullYear() - parseInt(inputDate.split("-")[0]) === 18) && (currentDate.getMonth() + 1 - parseInt(inputDate.split("-")[1]) < 0)) isOldEnough = false;
     else if ((currentDate.getFullYear() - parseInt(inputDate.split("-")[0]) === 18) && (currentDate.getMonth() + 1 - parseInt(inputDate.split("-")[1]) === 0) && (currentDate.getDate() - parseInt(inputDate.split("-")[2]) < 0)) isOldEnough = false;
+    else if (inputDate.getFullYear() < 1800) isOldEnough = false; // invalid date
 
     if (!isOldEnough) {
         alcoholField.disabled = true;
         alcoholField.checked = true;
     } else {
         alcoholField.disabled = false;
+        alcoholField.checked = false;
     }
 
 }

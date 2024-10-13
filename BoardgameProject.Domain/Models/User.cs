@@ -6,18 +6,20 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace BoardgameProject.Domain.Models
 {
     [Index(nameof(EmailAddress), IsUnique = true)]
+    [Index(nameof(IdentityKey), IsUnique = true)]
     public class User
     {
         [Key]
         public int UserId { get; set; }
+        public string IdentityKey { get; set; } = null!;
         public string EmailAddress { get; set; } = null!;
         public string FirstName { get; set; } = null!;
         public string LastName { get; set; } = null!;
-        public Gender gender { get; set; }
+        public Gender Gender { get; set; }
         public string Street { get; set; } = null!;
         public int HouseNumber { get; set; }
         public string City { get; set; } = null!;
-        public DateTime DateOfBirth { get; set; }
+        public DateOnly DateOfBirth { get; set; }
         public bool IsLactoseFree { get; set; }
         public bool IsVegan { get; set; }
         public bool IsNutFree { get; set; }

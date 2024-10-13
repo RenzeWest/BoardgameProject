@@ -6,5 +6,7 @@ namespace BoardgameProject.DomainServices
     {
         public IEnumerable<User> GetAllUsers();
         public User GetUserById(int userID);
+
+        public void AddUser(User user);
     }
 }
