@@ -30,23 +30,40 @@ namespace BoardgameProject.UI.Controllers
         }
 
         [HttpGet]
-        public IActionResult Register()
-        {
-            return View();
-        }
+        public IActionResult Register() => View();
 
         [HttpPost]
         public async Task<IActionResult> Register(RegisterViewModel registerViewModel)
         {
 
-            Console.WriteLine(registerViewModel.IsAlcoholFree);
+            if (User.Identity != null && User.Identity.IsAuthenticated) ModelState.AddModelError("", "Already signed in.");
 
-            if (User.Identity != null && User.Identity.IsAuthenticated)
-            {
-                ModelState.AddModelError("", "Already signed in.");
-            }
+            if (ModelState.IsValid) {
 
-            if (ModelState.IsValid) {              
+                // Check if the passwords match
+                if (!registerViewModel.Password.Equals(registerViewModel.PasswordConfirmation)) 
+                {
+                    ModelState.AddModelError("PasswordConfirmation", "De opgegeven wachtwoorden komen niet overeen...");
+                    return View();
+
+                }
+
+                // Check date of birth (Older than 18)
+                if (registerViewModel.DateOfBirth > DateOnly.FromDateTime(DateTime.Now).AddYears(-18)) // Gebruiker is jonger dan 18, wat mag zolang niet jonger dan 16 en aangegeven heeft geen alcohol te mogen...
+                {
+                    if (registerViewModel.DateOfBirth > DateOnly.FromDateTime(DateTime.Now).AddYears(-16)) // Gebruiker is jonger dan 16
+                    {
+                        ModelState.AddModelError("DateOfBirth", "U moet minimaal 16 jaar zijn om deze website te gebruiken");
+                        return View();
+
+                    } else if (!registerViewModel.IsAlcoholFree) // Heeft niet opgegeven dat hij geen alcohol mag
+                    {
+                        ModelState.AddModelError("IsAlcoholFree", "U heeft aangegeven jonger te zijn dan 18. U moet dan opgeven dat u geen alcohol mag.");
+                        return View();
+
+                    }
+
+                }
 
                 var user = new IdentityUser()
                 {
@@ -58,6 +75,7 @@ namespace BoardgameProject.UI.Controllers
 
                 if (registerResult.Succeeded) {
 
+                    // Get the right gender
                     Gender userGender;
                     if (registerViewModel.Gender == "M") userGender = Gender.M;
                     else if (registerViewModel.Gender == "F") userGender = Gender.V;
@@ -86,13 +104,19 @@ namespace BoardgameProject.UI.Controllers
 
                 }
 
-                foreach (var error in registerResult.Errors) ModelState.AddModelError(error.Code, error.Description);
-                return View();
+                // Handle posible errors
+                foreach (var error in registerResult.Errors)
+                {
+                    if (error.Code.Equals("PasswordTooShort")) ModelState.AddModelError("Password", "Wachtwoord moet minimaal 5 tekens lang zijn...");
+                    else if (error.Code.Equals("DuplicateEmail") || error.Code.Equals("DuplicateUserName")) ModelState.AddModelError("EmailAddress", "Dit emailadres is al in gebruik");
+                    else ModelState.AddModelError(error.Code, error.Description);
+
+                }
 
             }
-            else return View();
-
-
+            
+            // There were errors
+            return View(); 
 
         }
 

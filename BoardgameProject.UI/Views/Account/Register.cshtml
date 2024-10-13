@@ -32,7 +32,7 @@
                             </div>
                             
                             <div class="mb-3 form-floating">
-                                <input type="password" class="form-control" id="wachtwoord" placeholder="Vul hier uw wachtwoord in..." asp-for="Password">
+                                <input type="password" class="form-control" id="wachtwoord" placeholder="Vul hier uw wachtwoord in... (minimaal 5 tekens)" asp-for="Password">
                                 <label for="wachtwoord" class="form-label" asp-for="Password">Wachtwoord:</label>
                                 <span asp-validation-for="Password" class="text-danger"></span>
                             </div>
@@ -43,12 +43,12 @@
                                 <span asp-validation-for="PasswordConfirmation" class="text-danger"></span>
                             </div>
 
-                            <div class="form-check mb-3">
-                                <label class="form-check-label">
-                                    <input class="form-check-input" type="checkbox" name="toonWachtwoord"
-                                           onchange="ShowPassword('wachtwoord', 'wachtwoordHerhaal')"> Toon wachtwoorden
-                                </label>
-                            </div>
+                            @*<div class="form-check mb-3">
+                            <label class="form-check-label">
+                            <input class="form-check-input" type="checkbox" name="toonWachtwoord"
+                            onchange="ShowPassword('wachtwoord', 'wachtwoordHerhaal')"> Toon wachtwoorden
+                            </label>
+                            </div>*@
 
                             <hr class="my-4">
 
@@ -131,8 +131,7 @@
                                 <label class="form-check-label" asp-for="IsAlcoholFree">Ik mag geen alcohol producten</label>
                                 <span asp-validation-for="IsAlcoholFree" class="text-danger"></span>
                             </div>
-
-                            <hr class="mt-4" onload="CheckDateIsOverEightteen('geboorteDatum', 'isAlcoholFree')">
+                            <hr />
 
                             <button type="submit" class="btn btn-primary w-75 mx-auto d-block">Aanmelden</button>
                             <a type="button" asp-action="Login" class="btn btn-light btn-outline-secondary w-75 mx-auto my-2 d-block">Terug naar inloggen</a>
