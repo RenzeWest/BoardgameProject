@@ -41,8 +41,8 @@ namespace BoardgameProject.UI.Controllers
                 {
                     await _signInManager.SignOutAsync();
 
-                    if ((await _signInManager.PasswordSignInAsync(user, loginViewModel.Password, false, false)).Succeeded) return RedirectToAction("Index", "Home");
-                    
+                    if ((await _signInManager.PasswordSignInAsync(user, loginViewModel.Password, false, false)).Succeeded) return Redirect(loginViewModel?.ReturnUrl ?? "/");
+
                 }
                 
                 // Of de gebruiker bestaat niet of het wachtwoord is incorrect
@@ -150,6 +150,7 @@ namespace BoardgameProject.UI.Controllers
         {
             await _signInManager.SignOutAsync();
             return RedirectToAction(nameof(Login));
+
         }
 
 

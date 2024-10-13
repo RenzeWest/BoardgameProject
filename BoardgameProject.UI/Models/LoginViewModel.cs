@@ -12,5 +12,7 @@ namespace BoardgameProject.UI.Models
         [Required(ErrorMessage = "Vul alstublieft een wachtwoord in...")]
         [PasswordPropertyText]
         public string Password { get; set; } = null!;
+
+        public string? ReturnUrl { get; set; } = "/";
     }
 }
