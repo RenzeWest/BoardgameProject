@@ -2,6 +2,7 @@
 using BoardgameProject.Domain.Models;
 using BoardgameProject.DomainServices;
 using BoardgameProject.UI.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,15 +25,40 @@ namespace BoardgameProject.UI.Controllers
 
 
         [HttpGet]
-        public IActionResult Login()
+        [AllowAnonymous]
+        public IActionResult Login() => View();
+
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> Login(LoginViewModel loginViewModel)
         {
+
+            if (ModelState.IsValid)
+            {
+                var user = await _userManager.FindByEmailAsync(loginViewModel.EmailAddress);
+
+                if (user != null)
+                {
+                    await _signInManager.SignOutAsync();
+
+                    if ((await _signInManager.PasswordSignInAsync(user, loginViewModel.Password, false, false)).Succeeded) return RedirectToAction("Index", "Home");
+                    
+                }
+                
+                // Of de gebruiker bestaat niet of het wachtwoord is incorrect
+                ModelState.AddModelError("LoginError", "Het opgegeven wachtwoord of emailadres is incorrect...");
+
+            }
+            
             return View();
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public IActionResult Register() => View();
 
         [HttpPost]
+        [AllowAnonymous]
         public async Task<IActionResult> Register(RegisterViewModel registerViewModel)
         {
 
