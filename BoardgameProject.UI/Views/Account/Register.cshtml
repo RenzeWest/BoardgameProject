@@ -1,0 +1,145 @@
+﻿@model BoardgameProject.UI.Models.RegisterViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Account aanmaken";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/FancyJS.js"></script>
+</head>
+<body>
+    <div class="container my-3">
+        <main role="main">
+            <div class="w-75 mx-auto">
+                <div class="w-75 container border p-3 rounded">
+                    <div class="px-3">
+                        <h1 class="text-center">Account aanmaken</h1>
+                        <hr class="mb-4">
+
+                        <form asp-action="Register" method="post">
+                            <h5>Inlog informatie:</h5>
+
+                            <div class="mb-3 mt-3 form-floating">
+                                <input type="email" class="form-control" id="emailadres" placeholder="Vul hier uw emailadres in..." asp-for="EmailAddress">
+                                <label for="emailadres" class="form-label" asp-for="EmailAddress">Emailadres:</label>
+                                <span asp-validation-for="EmailAddress" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="mb-3 form-floating">
+                                <input type="password" class="form-control" id="wachtwoord" placeholder="Vul hier uw wachtwoord in... (minimaal 5 tekens)" asp-for="Password">
+                                <label for="wachtwoord" class="form-label" asp-for="Password">Wachtwoord:</label>
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3 form-floating">
+                                <input type="password" class="form-control" id="wachtwoordHerhaal" placeholder="Herhaal hier uw wachtwoord..." asp-for="PasswordConfirmation">
+                                <label for="wachtwoordHerhaal" class="form-label" asp-for="PasswordConfirmation">Herhaal wachtwoord:</label>
+                                <span asp-validation-for="PasswordConfirmation" class="text-danger"></span>
+                            </div>
+
+                            @*<div class="form-check mb-3">
+                            <label class="form-check-label">
+                            <input class="form-check-input" type="checkbox" name="toonWachtwoord"
+                            onchange="ShowPassword('wachtwoord', 'wachtwoordHerhaal')"> Toon wachtwoorden
+                            </label>
+                            </div>*@
+
+                            <hr class="my-4">
+
+                            <h5>Persoonlijke informatie:</h5>
+
+                            <div class="mb-3 form-floating">
+                                <input type="text" class="form-control" id="voornaam" placeholder="Vul hier uw voornaam in..." asp-for="FirstName">
+                                <label for="voornaam" asp-for="FirstName">Voornaam:</label>
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3 form-floating">
+                                <input type="text" class="form-control" id="achternaam" placeholder="Vul hier uw achternaam in..." asp-for="LastName">
+                                <label for="achternaam" asp-for="LastName">Achternaam:</label>
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3 form-floating">
+                                <select class="form-select col" id="geslachtSelector" asp-for="Gender">
+                                    <option value="M">Man</option>
+                                    <option value="V">Vrouw</option>
+                                    <option value="X" selected>Zeg ik liever niet</option>
+                                </select>
+                                <label for="geslacht" asp-for="Gender">Geslacht:</label>
+                                <span asp-validation-for="Gender" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3 form-floating">
+                                <input type="date" class="form-control" id="geboorteDatum" onchange="CheckDateIsOverEightteen('geboorteDatum', 'isAlcoholFree')" asp-for="DateOfBirth">
+                                <label for="geboorteDatum" asp-for="DateOfBirth">Geboorte datum: </label>
+                                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5>Adres informatie:</h5>
+
+                            <div class="form-floating mb-3 mt-3">
+                                <input type="text" class="form-control" id="straatnaam" placeholder="Vul hier uw straatnaam in..." asp-for="StreetName">
+                                <label for="straatnaam" asp-for="StreetName">Straatnaam:</label>
+                                <span asp-validation-for="StreetName" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating mb-3 mt-3">
+                                <input type="number" class="form-control" id="huisnummer" placeholder="Vul hier uw huisnummer in..." asp-for="HouseNumber">
+                                <label for="huisnummer" asp-for="HouseNumber">Huisnummer:</label>
+                                <span asp-validation-for="HouseNumber" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating mb-3 mt-3">
+                                <input type="text" class="form-control" id="stad" placeholder="Vul hier uw woonplaats in..." asp-for="City">
+                                <label for="stad" asp-for="City">Woonplaats:</label>
+                                <span asp-validation-for="City" class="text-danger"></span>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5>Allergene informatie: </h5>
+
+                            <div class="form-check"> 
+                                <input class="form-check-input" type="checkbox" id="isLactoseFree" asp-for="IsLactoseFree">
+                                <label class="form-check-label" asp-for="IsLactoseFree">Ik mag geen lactose producten</label>
+                                <span asp-validation-for="IsLactoseFree" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="isVegan" asp-for="IsVegan">
+                                <label class="form-check-label" asp-for="IsVegan">Ik mag geen dierlijke producten</label>
+                                <span asp-validation-for="IsVegan" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="isNutFree" asp-for="IsNutFree">
+                                <label class="form-check-label" asp-for="IsNutFree">Ik mag geen noot producten</label>
+                                <span asp-validation-for="IsNutFree" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="isAlcoholFree" asp-for="IsAlcoholFree">
+                                <label class="form-check-label" asp-for="IsAlcoholFree">Ik mag geen alcohol producten</label>
+                                <span asp-validation-for="IsAlcoholFree" class="text-danger"></span>
+                            </div>
+                            <hr />
+
+                            <button type="submit" class="btn btn-primary w-75 mx-auto d-block">Aanmelden</button>
+                            <a type="button" asp-action="Login" class="btn btn-light btn-outline-secondary w-75 mx-auto my-2 d-block">Terug naar inloggen</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
