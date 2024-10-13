@@ -26,11 +26,7 @@ namespace BoardgameProject.UI.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public IActionResult Login(string? EmailAddress)
-        {
-            Console.WriteLine(EmailAddress);
-            return View();
-        }
+        public IActionResult Login(string? EmailAddress) => View();
 
         [HttpPost]
         [AllowAnonymous]
