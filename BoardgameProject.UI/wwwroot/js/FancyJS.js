@@ -29,12 +29,12 @@ function CheckDateIsOverEightteen(inputId, alcoholFieldId) {
 }
 
 function LoginButtonClicked() {
-    document.getElementById("LoginButton").innerHTML = `Aan het inloggen...`;
-    document.getElementById("LoginButton").classList.remove("col-12");
-    document.getElementById("LoginButton").classList.add("col-10");
+    document.getElementById("LoginButton").classList.remove("d-block");
+    document.getElementById("LoginButton").classList.add("d-none");
 
     document.getElementById("ShowSpinner").innerHTML = `<div class="spinner-border"></div>`;
     document.getElementById("ShowSpinner").classList.add("d-block");
+    document.getElementById("ShowSpinner").classList.add("mx-auto");
     document.getElementById("ShowSpinner").classList.remove("d-none");
 
 }
