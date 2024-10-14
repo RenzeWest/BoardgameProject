@@ -13,7 +13,15 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 // Get the secret connection string
-var connection = builder.Configuration.GetValue<string>("ConnectionStringAzureSQL");
+var connection = string.Empty;
+
+if (builder.Environment.IsDevelopment())
+{
+    connection = builder.Configuration.GetValue<string>("ConnectionStringAzureSQL");
+} else
+{
+    connection = Environment.GetEnvironmentVariable("AZURE_SQL_CONNECTIONSTRING");
+}
 
 builder.Services.AddDbContext<DatabaseContext>(options =>
     options.UseSqlServer(connection, sqlOptions =>
