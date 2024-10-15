@@ -4,6 +4,7 @@ using BoardgameProject.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Identity;
 
 namespace BoardgameProject.Controllers
 {
@@ -12,18 +13,24 @@ namespace BoardgameProject.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly IUserRepository _userRepository;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public HomeController(ILogger<HomeController> logger, IUserRepository userRepository)
+        public HomeController(ILogger<HomeController> logger, IUserRepository userRepository, UserManager<IdentityUser> userManager)
         {
             _logger = logger;
             _userRepository = userRepository;
+            _userManager = userManager;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var users = _userRepository.GetAllUsers();
+            var user = await _userManager.GetUserAsync(User);
 
-            return View(users);
+            if (user == null) return RedirectToAction("Login", "Account");
+            
+            int userId = _userRepository.GetUserByIdentityKey(user.Id).UserId;
+
+            return View();
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

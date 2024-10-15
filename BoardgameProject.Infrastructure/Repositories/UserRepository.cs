@@ -20,5 +20,9 @@ namespace BoardgameProject.Infrastructure.Repositories
 
         }
 
+        public User GetUserByIdentityKey(string identityKey)
+        {
+            return _databaseContext.Users.Where(u => u.IdentityKey == identityKey).FirstOrDefault();
+        }
     }
 }
