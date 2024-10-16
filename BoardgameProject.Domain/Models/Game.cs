@@ -1,8 +1,10 @@
 ﻿using BoardgameProject.Domain.Enumerations;
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 
 namespace BoardgameProject.Domain.Models
 {
+    [Index(nameof(Name), IsUnique = true)]
     public class Game
     {
         [Key]

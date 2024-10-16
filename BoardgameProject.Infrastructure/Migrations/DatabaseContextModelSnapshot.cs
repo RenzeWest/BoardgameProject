@@ -47,12 +47,15 @@ namespace BoardgameProject.Infrastructure.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("TypeOfGame")
                         .HasColumnType("int");
 
                     b.HasKey("GameId");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Games", "MainSchema");
                 });
