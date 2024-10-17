@@ -38,6 +38,19 @@ namespace BoardgameProject.Controllers
             return View(gameNights);
         }
 
+        public async Task<IActionResult> MyGameNights()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null) return RedirectToAction("Login", "Account");
+
+            int userId = _userRepository.GetUserByIdentityKey(user.Id).UserId;
+
+            var gameNights = _gameNightRepository.GetAllCreatedGameNights(userId).ToList();
+
+            return View(gameNights);
+        }
+
         public async Task<IActionResult> EnrolledGameNights()
         {
             var user = await _userManager.GetUserAsync(User);

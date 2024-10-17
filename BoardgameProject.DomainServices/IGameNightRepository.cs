@@ -15,5 +15,7 @@ namespace BoardgameProject.DomainServices
         // User should not be creator, or enrolled. Game night should not be in the past
         public IEnumerable<GameNight> GetAllGameNightsForIndex(int userId);
         public IEnumerable<GameNight> GetAllEnrolledGameNights(int userId);
+
+        public IEnumerable<GameNight> GetAllCreatedGameNights(int userId);
     }
 }

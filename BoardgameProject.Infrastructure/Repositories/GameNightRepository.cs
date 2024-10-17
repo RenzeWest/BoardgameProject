@@ -30,6 +30,7 @@ namespace BoardgameProject.Infrastructure.Repositories
 
         }
 
+        public IEnumerable<GameNight> GetAllCreatedGameNights(int userId) => _databaseContext.GameNights.Where( gn => gn.OrganiserId == userId).Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments);
         public IEnumerable<GameNight> GetAllEnrolledGameNights(int userId) => _databaseContext.GameNights.Where(gn => gn.Enrollments.Any(e => e.UserId == userId)).Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments);
         
 
