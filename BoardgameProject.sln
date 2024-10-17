@@ -7,11 +7,13 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BoardgameProject.UI", "Boar
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BoardgameProject.Domain", "BoardgameProject.Domain\BoardgameProject.Domain.csproj", "{3919A3AC-0B6C-40B7-8FC9-FB516EADAB29}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BoardgameProject.Infrastructure", "BoardgameProject.Infrastructure\BoardgameProject.Infrastructure.csproj", "{7D81ADFC-F0A9-41A4-8C38-A82E26969024}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BoardgameProject.Infrastructure", "BoardgameProject.Infrastructure\BoardgameProject.Infrastructure.csproj", "{7D81ADFC-F0A9-41A4-8C38-A82E26969024}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BoardgameProject.DomainServices", "BoardgameProject.DomainServices\BoardgameProject.DomainServices.csproj", "{7F346B7D-2983-4AF6-ACC5-D7F3261894D4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BoardgameProject.DomainServices", "BoardgameProject.DomainServices\BoardgameProject.DomainServices.csproj", "{7F346B7D-2983-4AF6-ACC5-D7F3261894D4}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{CCC61E62-A3F6-470D-AD32-49D91718AFC7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BoardgameProject.WebAPI", "BoardgameProject.WebAPI\BoardgameProject.WebAPI.csproj", "{6BA7A42E-FF9C-41F7-8B1B-1325A643949C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,6 +37,10 @@ Global
 		{7F346B7D-2983-4AF6-ACC5-D7F3261894D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7F346B7D-2983-4AF6-ACC5-D7F3261894D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7F346B7D-2983-4AF6-ACC5-D7F3261894D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6BA7A42E-FF9C-41F7-8B1B-1325A643949C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BA7A42E-FF9C-41F7-8B1B-1325A643949C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BA7A42E-FF9C-41F7-8B1B-1325A643949C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BA7A42E-FF9C-41F7-8B1B-1325A643949C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
