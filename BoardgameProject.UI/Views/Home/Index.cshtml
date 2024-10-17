@@ -19,10 +19,22 @@
 
     @foreach (BoardgameProject.Domain.Models.GameNight gameNight in Model)
     {
-        <div>
-            <h1>@gameNight.HostedOnDateTime</h1>
-            <p>@gameNight.Organiser.FirstName</p>
-            <p>@gameNight.PlayedGames.First().Name</p>
+        <div class="card w-75 mx-auto mb-3">
+            <div class="card-header d-flex justify-content-between">
+                <h1 class="align-middle">Organisator: @gameNight.Organiser.FirstName @gameNight.Organiser.LastName</h1>
+                <h3 class="my-auto ">Datum: @gameNight.HostedOnDateTime.Day-@gameNight.HostedOnDateTime.Month-@gameNight.HostedOnDateTime.Year</h3>
+            </div>
+            <div class="card-body">
+                <p>
+                    Je bent welkom vanaf @gameNight.HostedOnDateTime.Hour:@gameNight.HostedOnDateTime.Minute.<br>
+                    Er kunnen in totaal @gameNight.MaxPlayers mensen deelnemen. Er zijn nog plaatsen vrij.<br>
+                    Deze avond vind plaats in @gameNight.City.<br>
+                </p>
+                <p class="mb-0">
+                @(gameNight.IsEighteenPlus ? "Je moet 18 zijn om deel te nemen aan deze avond." : "")
+                </p>
+                
+            </div>
         </div>
     }
 
