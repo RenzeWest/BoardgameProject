@@ -1,0 +1,55 @@
+﻿@model BoardgameProject.Domain.Models.GameNight
+@{
+}
+<div class="card w-75 mx-auto">
+    <div class="card-header d-flex p-3">
+        <h3 class="my-auto">@Model.Organiser.FirstName @Model.Organiser.LastName</h3>
+        <a class="ms-3 my-auto btn btn-lg btn-info btn-outline-light">Toon recenties</a>
+    </div>
+    <div class="card-body">
+        <h4>Algemene Informatie</h4>
+        <p class="mb-0">
+            De spellen avond vind plaast op @Model.HostedOnDateTime.Year-@Model.HostedOnDateTime.Month-@Model.HostedOnDateTime.Day om @Model.HostedOnDateTime.Hour:@Model.HostedOnDateTime.Minute.<br>
+            Er doen al @Model.Enrollments.Count mensen van de @Model.MaxPlayers mee,@(Model.Enrollments.Count == Model.MaxPlayers - 1 ? " kom je ook gezillig mee doen?" : " de avond zit dus vol.")<br>
+            @(Model.IsEighteenPlus ? "Deelnemers van deze avond moeten 18+ zijn." : "")
+        </p>
+
+        <hr class="mt-4">
+        <h4>Adres Informatie</h4>
+        <p>Dit evenement gaat plaats vinden op @Model.Street @Model.HouseNumber, in @Model.City.</p>
+
+        <hr class="mt-4">
+        <h4>Voesel informatie</h4>
+        <p class="mb-1">Welk eten gaat er aanwezig zijn?</p>
+        <p class="border p-2 rounded-2">@Model.AvailableFood</p>
+        <p class="border p-2 rounded-2">Optioneel Er is lactose vrij voedsel aanwezig<br>Er is noot vrij voedsel aanwezig<br>Er is vega voedsel aanwezig<br>Er zijn alcoholische producten aanwezig</p>
+
+        <hr />
+        <h4 class="mb-5">Deze spellen zullen er gespeeld worden</h4>
+
+        @foreach (BoardgameProject.Domain.Models.Game game in Model.PlayedGames)
+        {
+            <div class="d-flex p-3 border rounded-2 border-dark mb-3 bg-light">
+                <img class="border border-dark rounded " src="@game.FotoUrl" alt="Foto van het spel" style="width: 320px;">
+                <div class="ms-2 px-2">
+                    <h4 class="border border-dark bg-light rounded p-2 py-3">@game.Name</h4>
+                    <p class="border border-dark rounded-1 p-2">@game.Description</p>
+                </div>
+                <div class="border border-dark rounded ms-2 p-2 w-75">
+                    <p>
+                        18+: @( game.IsEightteenPlus ? "ja" : "nee")<br>
+                        <hr />
+                        Genre: @game.Genre<br>
+                        <hr />
+                        Spel Type: @game.TypeOfGame
+
+                    </p>
+                </div>
+            </div>
+        }
+
+    </div>
+    
+        
+
+</div>
