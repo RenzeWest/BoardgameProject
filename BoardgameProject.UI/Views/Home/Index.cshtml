@@ -19,7 +19,7 @@
 
     @foreach (BoardgameProject.Domain.Models.GameNight gameNight in Model)
     {
-        <div class="card w-75 mx-auto mb-3">
+        <div class="card w-75 mx-auto mb-3" onclick="window.location.href='@Url.Action("Login", "Account")'">
             <div class="card-header d-flex justify-content-between">
                 <h1 class="align-middle">Organisator: @gameNight.Organiser.FirstName @gameNight.Organiser.LastName</h1>
                 <h3 class="my-auto ">Datum: @gameNight.HostedOnDateTime.Day-@gameNight.HostedOnDateTime.Month-@gameNight.HostedOnDateTime.Year</h3>
@@ -27,7 +27,7 @@
             <div class="card-body">
                 <p>
                     Je bent welkom vanaf @gameNight.HostedOnDateTime.Hour:@gameNight.HostedOnDateTime.Minute.<br>
-                    Er kunnen in totaal @gameNight.MaxPlayers mensen deelnemen. Er zijn nog plaatsen vrij.<br>
+                    Er kunnen in totaal @gameNight.MaxPlayers mensen deelnemen. Er zijn nog @(gameNight.MaxPlayers - gameNight.Enrollments.Count) plaatsen vrij.<br>
                     Deze avond vind plaats in @gameNight.City.<br>
                 </p>
                 <p class="mb-0">

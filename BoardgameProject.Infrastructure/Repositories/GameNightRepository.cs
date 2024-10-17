@@ -32,6 +32,9 @@ namespace BoardgameProject.Infrastructure.Repositories
 
         public IEnumerable<GameNight> GetAllGameNights() => _databaseContext.GameNights.Include(gn => gn.Organiser).Include(gn => gn.PlayedGames);
 
+        public IEnumerable<GameNight> GetAllGameNightsWhereNotTheOwner(int userId) => _databaseContext.GameNights.Where(gn => gn.OrganiserId != userId).Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments);
+        
+
         public GameNight? GetGameNightById(int gameNightId) => _databaseContext.GameNights.Where(gn => gn.GameNightId == gameNightId).FirstOrDefault();
         
     }
