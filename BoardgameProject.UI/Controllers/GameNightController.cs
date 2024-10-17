@@ -91,6 +91,7 @@ namespace BoardgameProject.UI.Controllers
                     HasVeganFood = gameNightFormViewModel.VeganFreeFoodAvailable,
                     HasNutFreeFood = gameNightFormViewModel.NutFreeFoodAvailable,
                     HasAlcoholDrinks = gameNightFormViewModel.AlcoholicFoodPresent,
+                    IsEighteenPlus = gameNightFormViewModel.OnlyPeopleOlderThanEightteen,
                     OrganiserId = user.UserId
 
                 };
