@@ -1,4 +1,4 @@
-﻿@model IEnumerable<BoardgameProject.Domain.Models.Game>
+﻿@model BoardgameProject.UI.Models.GameNightFormViewModel
 @{
 }
 
@@ -6,31 +6,32 @@
 <div class="w-75 container mx-auto m-4 ">
 
     <div class="mb-2 w-75 list-inline">
-        <button class="list-inline-item btn btn-outline-secondary myy-auto">Terug</button>
+        <a class="list-inline-item btn btn-outline-secondary my-auto" type="button" asp-action="Index" asp-controller="Home">Terug naar hoofdpagina</a>
         <h1 class="align-middle list-inline-item">Avond aanmaken</h1>
     </div>
 
-
     <div class="shadow-sm border rounded p-5 mb-2">
 
-        <form action="">
+        <form action="GameNightForm" method="post">
 
             <h4 class="mb-3">Algemene Informatie</h4>
 
             <div class="form-floating mb-3">
-                <input type="datetime-local" class="form-control" id="dateTimeEvent" value="2024-11-01T18:00">
-                <label for="dateTimeEvent">Datum:</label>
+                <input type="datetime-local" class="form-control" id="dateTimeEvent" asp-for="DateTimeEvent">
+                <label for="dateTimeEvent" asp-for="DateTimeEvent">Datum:</label>
+                <span asp-validation-for="DateTimeEvent" class="text-danger"></span>
             </div>
 
             <div class="d-flex mb-4">
-                <div class="list-group list-group-horizontal">
-                    <label for="maxAmountOfParticipants" class="list-group-item">Maximaal aantal deelnemers</label>
-                    <input type="number" class="form-control list-group-item" id="maxAmountOfParticipants" value="5">
+
+                <div class="input-group w-auto">
+                    <span class="input-group-text">Maximaal aantal deelnemers:</span>
+                    <input type="number" class="form-control" asp-for="MaxAmountOfParicipants" id="maxAmountOfParticipants">
                 </div>
 
-                <div class="ms-4 form-check my-auto">
-                    <input type="checkbox" class="form-check-input border-dark" id="gamenightIsEighteenPlus">
-                    <label for="gamenightIsEighteenPlus">Alleen mensen ouder dan 18 mogen deelnemen</label>
+                <div class="ms-4 form-check my-auto w-auto">
+                    <input type="checkbox" class="form-check-input border-dark" id="gamenightIsEighteenPlus" asp-for="OnlyPeopleOlderThanEightteen">
+                    <label for="gamenightIsEighteenPlus" asp-for="OnlyPeopleOlderThanEightteen">Alleen mensen ouder dan 18 mogen deelnemen</label>
                 </div>
             </div>
 
@@ -40,97 +41,108 @@
             <div class="d-flex row">
                 <div class="col-6">
                     <div class="form-floating">
-                        <input type="text" class="form-control" id="straatnaamInput" placeholder="" name="straatnaam">
-                        <label for="straatnaamInput">Straatnaam:</label>
+                        <input type="text" class="form-control" id="straatnaamInput" placeholder="" asp-for="StreetName">
+                        <label for="straatnaamInput" asp-for="StreetName">Straatnaam:</label>
+                        <span asp-validation-for="StreetName" class="text-danger"></span>
                     </div>
                 </div>
                 <div class="col">
                     <div class="form-floating">
-                        <input type="number" class="form-control" id="huisnummerInput" placeholder="" name="huisnummer">
-                        <label for="huisnummerInput">Huisnummer:</label>
+                        <input type="number" class="form-control" id="huisnummerInput" asp-for="HouseNumber">
+                        <label for="huisnummerInput" asp-for="HouseNumber">Huisnummer:</label>
+                        <span asp-validation-for="HouseNumber" class="text-danger"></span>
                     </div>
                 </div>
 
                 <div class="col-4">
                     <div class="form-floating">
-                        <input type="text" class="form-control" id="stadInput" placeholder="" name="stad">
-                        <label for="stadInput">Stad:</label>
+                        <input type="text" class="form-control" id="stadInput" placeholder="" asp-for="City">
+                        <label for="stadInput" asp-for="City">Stad:</label>
+                        <span asp-validation-for="City" class="text-danger"></span>
                     </div>
                 </div>
             </div>
+
 
             <hr>
             <h4 class="mb-3">Voedsel Informatie</h4>
 
             <div class="form-floating mb-2">
-                <textarea class="form-control" id="foodInformationTextarea" name="" placeholder="Vul hier de informatie in over het eten dat aanwezig zal zijn op de avond:" style="min-height: 150px;"></textarea>
-                <label for="foodInformationTextarea">Vul hier de informatie in over het eten dat aanwezig zal zijn op de avond:</label>
+                <textarea class="form-control" id="foodInformationTextarea" asp-for="FoodInformation" placeholder="Vul hier de informatie in over het eten dat aanwezig zal zijn op de avond:" style="min-height: 150px;"></textarea>
+                <label for="foodInformationTextarea" asp-for="FoodInformation">Vul hier de informatie in over het eten dat aanwezig zal zijn op de avond:</label>
+                <span asp-validation-for="FoodInformation" class="text-danger"></span>
             </div>
 
             <div class="row">
                 <div class="col">
                     <div class="row mb-2 ms-1">
                         <div class="col">
-                            <input type="checkbox" class="form-check-input border-dark" id="lactoseFreeFoodCheckbox">
-                            <label for="lactoseFreeFoodCheckbox">Er is lactose vrij eten aanwezig</label>
+                            <input type="checkbox" class="form-check-input border-dark" id="lactoseFreeFoodCheckbox" asp-for="LactoseFreeFoodAvailable">
+                            <label for="lactoseFreeFoodCheckbox" asp-for="LactoseFreeFoodAvailable">Er is lactose vrij eten aanwezig</label>
                         </div>
                         <div class="col">
-                            <input type="checkbox" class="form-check-input border-dark" id="veganFoodCheckbox">
-                            <label for="veganFoodCheckbox">Er is vegetarisch eten aanwezig</label>
+                            <input type="checkbox" class="form-check-input border-dark" id="veganFoodCheckbox" asp-for="VeganFreeFoodAvailable">
+                            <label for="veganFoodCheckbox" asp-for="VeganFreeFoodAvailable">Er is vegetarisch eten aanwezig</label>
                         </div>
                     </div>
                     <div class="row ms-1">
                         <div class="col">
-                            <input type="checkbox" class="form-check-input border-dark" id="nutFreeFoodCheckbox">
-                            <label for="nutFreeFoodCheckbox">Er is noten vrij eten aanwezig</label>
+                            <input type="checkbox" class="form-check-input border-dark" id="nutFreeFoodCheckbox" asp-for="NutFreeFoodAvailable">
+                            <label for="nutFreeFoodCheckbox" asp-for="NutFreeFoodAvailable">Er is noten vrij eten aanwezig</label>
                         </div>
                         <div class="col">
-                            <input type="checkbox" class="form-check-input border-dark" id="AlcoholicDrinksCheckbox">
-                            <label for="AlcoholicDrinksCheckbox">Er zijn alcoholische producten aanwezig</label>
+                            <input type="checkbox" class="form-check-input border-dark" id="AlcoholicDrinksCheckbox" asp-for="AlcoholicFoodPresent">
+                            <label for="AlcoholicDrinksCheckbox" asp-for="AlcoholicFoodPresent">Er zijn alcoholische producten aanwezig</label>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <p class="mt-2">* Geef van de bovenstaande dingen aan of ze aanwezig zijn.</p>
+            <p class="mt-2">* Geef van de bovenstaande dingen aan of ze aanwezig zijn. Als er alcoholische producten aanwezig zijn, mogen alleen mensen boven de 18 deelnemen.</p>
 
             <hr>
             <h4 class="mb-3">Welke spellen kunnen er worden gespeeld?</h4>
-            <p>U heeft hier de optie om verschillende spellen te selecteren. U moet minimaal spel uitkiezen om door te gaan. De overige opties mag u open laten of invullen.</p>
+            <p>U heeft hier de optie om verschillende spellen te selecteren. U moet minimaal spel uitkiezen om door te gaan. De overige opties mag u open laten of invullen. Als u een 18+ spel kiest, mogen alleen mensen boven de 18 deelnemen.</p>
+
+            <div class="text-danger my-3">@Html.ValidationMessage("SameGameSelected")</div>
 
             <div class="form-floating">
-                <select class="form-select" id="sel1" name="sellist">
-                    @foreach (BoardgameProject.Domain.Models.Game game in Model)
+                <select class="form-select" id="sel1" asp-for="GameId1">
+                    @foreach (BoardgameProject.Domain.Models.Game game in Model.AvailableGames)
                     {
-                        <option value="@game.GameId">@game.Name</option>
+                        <option value="@game.GameId">@game.Name @(game.IsEightteenPlus ? "(18+)" : "")</option>
                     }
                 </select>
                 <label for="sel1" class="form-label">Spellen (selecteer één):</label>
             </div>
 
             <div class="form-floating my-3">
-                <select class="form-select" id="sel1" name="sellist">
+                <select class="form-select" id="sel1" asp-for="GameId2">
                     <option value="0">Geen spel</option>
-                    @foreach (BoardgameProject.Domain.Models.Game game in Model)
+                    @foreach (BoardgameProject.Domain.Models.Game game in Model.AvailableGames)
                     {
-                        <option value="@game.GameId">@game.Name</option>
+                        <option value="@game.GameId">@game.Name @(game.IsEightteenPlus ? "(18+)" : "")</option>
                     }
                 </select>
                 <label for="sel1" class="form-label">Spellen (optioneel):</label>
             </div>
 
             <div class="form-floating">
-                <select class="form-select" id="sel1" name="sellist">
+                <select class="form-select" id="sel1" asp-for="GameId3">
                     <option value="0">Geen spel</option>
-                    @foreach (BoardgameProject.Domain.Models.Game game in Model)
+                    @foreach (BoardgameProject.Domain.Models.Game game in Model.AvailableGames)
                     {
-                        <option value="@game.GameId">@game.Name</option>
+                        <option value="@game.GameId">@game.Name @(game.IsEightteenPlus ? "(18+)" : "")</option>
                     }
                 </select>
                 <label for="sel1" class="form-label">Spellen (optioneel):</label>
             </div>
 
+            <div class="text-danger my-3 text-center">@Html.ValidationMessage("ShouldBeEighteenPlus")</div>
+
             <button type="submit" class="btn btn-primary btn-lg w-75 d-block mx-auto mt-5">Avond Aanmaken</button>
+
+            <div asp-validation-summary="All" class="text-danger">errors:</div>
 
 
         </form>
