@@ -11,6 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IGameRepository, GameRepository>();
+builder.Services.AddScoped<IGameNightRepository, GameNightRepository>();
 
 // Get the secret connection string
 var connection = string.Empty;
@@ -76,5 +78,11 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapControllerRoute(
+        name: "gamenightdetails",
+        pattern: "gamenight/gamenightdetails/{id:int}",
+        defaults: new { controller = "GameNight", action = "GameNightDetails"});
+
 
 app.Run();

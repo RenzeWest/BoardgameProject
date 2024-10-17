@@ -8,5 +8,7 @@ namespace BoardgameProject.DomainServices
         public User GetUserById(int userID);
 
         public void AddUser(User user);
+
+        public User GetUserByIdentityKey(string identityKey);
     }
 }

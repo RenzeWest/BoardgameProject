@@ -1,5 +1,6 @@
-﻿@{
-    ViewData["Title"] = "Login Pagina";
+﻿@model IEnumerable<BoardgameProject.Domain.Models.GameNight>
+@{
+    ViewData["Title"] = "Spel avonden";
 }
 
 <!DOCTYPE html>
@@ -14,5 +15,29 @@
 </head>
 <body>
     <h1>Er is hier helemaal niks!</h1>
+    <a type="button" asp-action="GameNightForm" asp-controller="GameNight" class="btn btn-light btn-outline-secondary w-75 mx-auto my-2 d-block">Naar gamenight aanmaken</a>
+
+    @foreach (BoardgameProject.Domain.Models.GameNight gameNight in Model)
+    {
+        <div class="card w-75 mx-auto mb-3" onclick="window.location.href='@Url.Action("GameNightDetails", "GameNight", new {id = gameNight.GameNightId})'">
+            <div class="card-header d-flex justify-content-between">
+                <h1 class="align-middle">Organisator: @gameNight.Organiser.FirstName @gameNight.Organiser.LastName</h1>
+                <h3 class="my-auto ">Datum: @gameNight.HostedOnDateTime.Day-@gameNight.HostedOnDateTime.Month-@gameNight.HostedOnDateTime.Year</h3>
+            </div>
+            <div class="card-body">
+                <p>
+                    Je bent welkom vanaf @gameNight.HostedOnDateTime.Hour:@gameNight.HostedOnDateTime.Minute.<br>
+                    Er kunnen in totaal @gameNight.MaxPlayers mensen deelnemen. Er zijn nog @(gameNight.MaxPlayers - gameNight.Enrollments.Count) plaatsen vrij.<br>
+                    Deze avond vind plaats in @gameNight.City.<br>
+                </p>
+                <p class="mb-0">
+                @(gameNight.IsEighteenPlus ? "Je moet 18 zijn om deel te nemen aan deze avond." : "")
+                </p>
+                
+            </div>
+        </div>
+    }
+
+
 </body>
 </html>
