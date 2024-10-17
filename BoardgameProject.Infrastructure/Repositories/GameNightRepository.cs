@@ -36,7 +36,7 @@ namespace BoardgameProject.Infrastructure.Repositories
 
         public IEnumerable<GameNight> GetAllGameNights() => _databaseContext.GameNights.Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments);
 
-        public IEnumerable<GameNight> GetAllGameNightsForIndex(int userId) => _databaseContext.GameNights.Where(gn => gn.OrganiserId != userId && gn.Enrollments.Any(e => e.UserId != userId) && gn.HostedOnDateTime > DateTime.Now).Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments);
+        public IEnumerable<GameNight> GetAllGameNightsForIndex(int userId) => _databaseContext.GameNights.Where(gn => gn.OrganiserId != userId && (!gn.Enrollments.Any() || gn.Enrollments.Any(e => e.UserId != userId)) && gn.HostedOnDateTime > DateTime.Now).Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments);
         
 
         public GameNight? GetGameNightById(int gameNightId) => _databaseContext.GameNights.Where(gn => gn.GameNightId == gameNightId).Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments).FirstOrDefault();

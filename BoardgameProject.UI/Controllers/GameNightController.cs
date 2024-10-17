@@ -114,11 +114,18 @@ namespace BoardgameProject.UI.Controllers
         public IActionResult GameNightNotFound() => View();
 
         [HttpGet]
-        public IActionResult GameNightDetails(int id)
+        public async Task<IActionResult> GameNightDetails(int id)
         {
             // Check if gamenight exists
             GameNight? gameNight = _gameNightRepository.GetGameNightById(id);
             if (gameNight is null) return RedirectToAction("GameNightNotFound");
+
+            if (gameNight.IsEighteenPlus)
+            {
+                // User should be 18+ To beable to acces the gamenight form
+                bool userIsOldEnough = await IsOlderThanEightteen();
+                if (!userIsOldEnough) return RedirectToAction("UserNotOldEnough", "GameNight");
+            }
 
             return View(gameNight);
 
