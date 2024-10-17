@@ -1,6 +1,5 @@
 ﻿using BoardgameProject.Domain.Models;
 using BoardgameProject.DomainServices;
-using BoardgameProject.Infrastructure.Repositories;
 using BoardgameProject.UI.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -50,6 +49,13 @@ namespace BoardgameProject.UI.Controllers
             bool userIsOldEnough = await IsOlderThanEightteen();
             if (!userIsOldEnough) return RedirectToAction("UserNotOldEnough", "GameNight");
 
+            // Used later
+            gameNightFormViewModel.AvailableGames = _gameRepository.GetAllGames().ToList();
+
+            Game game1 = gameNightFormViewModel.AvailableGames.Where(g => g.GameId == gameNightFormViewModel.GameId1).First();
+            Game? game2 = gameNightFormViewModel.AvailableGames.Where(g => g.GameId == gameNightFormViewModel.GameId2).FirstOrDefault();
+            Game? game3 = gameNightFormViewModel.AvailableGames.Where(g => g.GameId == gameNightFormViewModel.GameId3).FirstOrDefault();
+
             // Check if date is in the future
             if (gameNightFormViewModel.DateTimeEvent < DateTime.Now) ModelState.AddModelError("DateTimeEvent", "U kan geen datum in het verleden kiezen...");
 
@@ -59,12 +65,6 @@ namespace BoardgameProject.UI.Controllers
                 if (gameNightFormViewModel.AlcoholicFoodPresent) ModelState.AddModelError("ShouldBeEighteenPlus", "U heeft aangegeven dat er alcohol aanwezig is. Dan moet u ook aangeven dat alleen mensen boven de 18 aanwezig mogen zijn...");
 
                 // Do the same for games
-                gameNightFormViewModel.AvailableGames = _gameRepository.GetAllGames().ToList();
-                
-                Game game1 = gameNightFormViewModel.AvailableGames.Where(g => g.GameId == gameNightFormViewModel.GameId1).First();
-                Game? game2 = gameNightFormViewModel.AvailableGames.Where(g => g.GameId == gameNightFormViewModel.GameId2).FirstOrDefault();
-                Game? game3 = gameNightFormViewModel.AvailableGames.Where(g => g.GameId == gameNightFormViewModel.GameId3).FirstOrDefault();
-
                 if (game1.IsEightteenPlus || (game2 is not null && game2.IsEightteenPlus) || (game3 is not null && game3.IsEightteenPlus)) ModelState.AddModelError("ShouldBeEighteenPlus", "U heeft aangegeven dat er 18+ spellen aanwezig zijn. Dan moet u ook aangeven dat alleen mensen boven de 18 aanwezig mogen zijn...");
             
             }
@@ -98,29 +98,10 @@ namespace BoardgameProject.UI.Controllers
                 Console.WriteLine("HostedTime {0}; Street {1}; HouseNumber {2}; MaxPlayers {3}; AvailableFood {4}; HasLac {5}, hasVeg {6}, hasNut {7}, hasAlc {8}, orgId {9}", newGameNight.HostedOnDateTime, newGameNight.Street, newGameNight.HouseNumber, newGameNight.MaxPlayers, newGameNight.AvailableFood
                     , newGameNight.HasLactoseFreeFood, newGameNight.HasVeganFood, newGameNight.HasNutFreeFood, newGameNight.HasAlcoholDrinks, newGameNight.OrganiserId);
 
-                int gameNightId = _gameNightRepository.AddGameNight(newGameNight);
-                Console.WriteLine(gameNightId);
-
-                var gameNight = _gameNightRepository.GetGameNightById(gameNightId);
-                if (gameNight == null )
-                {
-                    Console.WriteLine("Er is iets fout gegaan...");
-                    return View(gameNightFormViewModel);
-                }
-
-                // Now add the games
-                Game game1 = gameNightFormViewModel.AvailableGames.Where(g => g.GameId == gameNightFormViewModel.GameId1).First();
-                Game? game2 = gameNightFormViewModel.AvailableGames.Where(g => g.GameId == gameNightFormViewModel.GameId2).FirstOrDefault();
-                Game? game3 = gameNightFormViewModel.AvailableGames.Where(g => g.GameId == gameNightFormViewModel.GameId3).FirstOrDefault();
-                
-                _gameNightRepository.AddGameToGameNight(gameNight, game1);
-                if (game2 is not null) _gameNightRepository.AddGameToGameNight(gameNight, game2);
-                if (game3 is not null) _gameNightRepository.AddGameToGameNight(gameNight, game3);
+                int gameNightId = _gameNightRepository.AddGameNight(newGameNight, game1, game2, game3);
 
                 return RedirectToAction("Index", "Home");
             }
-
-            if (gameNightFormViewModel.OnlyPeopleOlderThanEightteen) gameNightFormViewModel.AvailableGames = _gameRepository.GetAllGames().ToList(); // Add the list only if this is true. Otherwise it already has been added
 
             return View(gameNightFormViewModel);
         }

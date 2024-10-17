@@ -1,5 +1,6 @@
 ﻿using BoardgameProject.Domain.Models;
 using BoardgameProject.DomainServices;
+using Microsoft.EntityFrameworkCore;
 
 namespace BoardgameProject.Infrastructure.Repositories
 {
@@ -9,9 +10,13 @@ namespace BoardgameProject.Infrastructure.Repositories
         private readonly DatabaseContext _databaseContext;
         public GameNightRepository(DatabaseContext databaseContext) { this._databaseContext = databaseContext; }
 
-        public int AddGameNight(GameNight gameNightToAdd)
+        public int AddGameNight(GameNight gameNightToAdd, Game game1, Game? game2, Game? game3)
         {
             _databaseContext.Add(gameNightToAdd);
+            gameNightToAdd.PlayedGames.Add(game1);
+            if (game2 is not null) gameNightToAdd.PlayedGames.Add(game2);
+            if (game3 is not null) gameNightToAdd.PlayedGames.Add(game3);
+
             _databaseContext.SaveChanges();
 
             return gameNightToAdd.GameNightId;
@@ -24,6 +29,8 @@ namespace BoardgameProject.Infrastructure.Repositories
             _databaseContext.SaveChanges();
 
         }
+
+        public IEnumerable<GameNight> GetAllGameNights() => _databaseContext.GameNights.Include(gn => gn.Organiser).Include(gn => gn.PlayedGames);
 
         public GameNight? GetGameNightById(int gameNightId) => _databaseContext.GameNights.Where(gn => gn.GameNightId == gameNightId).FirstOrDefault();
         

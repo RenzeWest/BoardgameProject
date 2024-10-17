@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Identity;
+using BoardgameProject.Infrastructure.Repositories;
 
 namespace BoardgameProject.Controllers
 {
@@ -12,14 +13,16 @@ namespace BoardgameProject.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
-        private readonly IUserRepository _userRepository;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly IUserRepository _userRepository;
+        private readonly IGameNightRepository _gameNightRepository;
 
-        public HomeController(ILogger<HomeController> logger, IUserRepository userRepository, UserManager<IdentityUser> userManager)
+        public HomeController(ILogger<HomeController> logger, UserManager<IdentityUser> userManager, IUserRepository userRepository, IGameNightRepository gameNightRepository)
         {
             _logger = logger;
-            _userRepository = userRepository;
             _userManager = userManager;
+            _userRepository = userRepository;
+            _gameNightRepository = gameNightRepository;
         }
 
         public async Task<IActionResult> Index()
@@ -30,7 +33,9 @@ namespace BoardgameProject.Controllers
             
             int userId = _userRepository.GetUserByIdentityKey(user.Id).UserId;
 
-            return View();
+            var gameNights = _gameNightRepository.GetAllGameNights().ToList();
+
+            return View(gameNights);
         }
 
         [HttpGet]
