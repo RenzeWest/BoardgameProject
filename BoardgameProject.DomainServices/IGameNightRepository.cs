@@ -13,5 +13,6 @@ namespace BoardgameProject.DomainServices
 
         public IEnumerable<GameNight> GetAllGameNights();
         public IEnumerable<GameNight> GetAllGameNightsWhereNotTheOwner(int userId);
+        public IEnumerable<GameNight> GetAllEnrolledGameNights(int userId);
     }
 }

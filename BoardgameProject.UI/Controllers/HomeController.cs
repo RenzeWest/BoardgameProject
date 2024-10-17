@@ -38,15 +38,18 @@ namespace BoardgameProject.Controllers
             return View(gameNights);
         }
 
-        [HttpGet]
-        public IActionResult GameNightForm() => View();
+        public async Task<IActionResult> EnrolledGameNights()
+        {
+            var user = await _userManager.GetUserAsync(User);
 
+            if (user == null) return RedirectToAction("Login", "Account");
 
+            int userId = _userRepository.GetUserByIdentityKey(user.Id).UserId;
 
+            var gameNights = _gameNightRepository.GetAllEnrolledGameNights(userId).ToList();
 
-
-
-
+            return View(gameNights);
+        }
 
 
 

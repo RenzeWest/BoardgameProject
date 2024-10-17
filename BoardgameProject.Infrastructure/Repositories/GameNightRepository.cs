@@ -30,12 +30,15 @@ namespace BoardgameProject.Infrastructure.Repositories
 
         }
 
-        public IEnumerable<GameNight> GetAllGameNights() => _databaseContext.GameNights.Include(gn => gn.Organiser).Include(gn => gn.PlayedGames);
+        public IEnumerable<GameNight> GetAllEnrolledGameNights(int userId) => _databaseContext.GameNights.Where(gn => gn.Enrollments.Any(e => e.UserId == userId)).Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments);
+        
+
+        public IEnumerable<GameNight> GetAllGameNights() => _databaseContext.GameNights.Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments);
 
         public IEnumerable<GameNight> GetAllGameNightsWhereNotTheOwner(int userId) => _databaseContext.GameNights.Where(gn => gn.OrganiserId != userId).Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments);
         
 
-        public GameNight? GetGameNightById(int gameNightId) => _databaseContext.GameNights.Where(gn => gn.GameNightId == gameNightId).FirstOrDefault();
+        public GameNight? GetGameNightById(int gameNightId) => _databaseContext.GameNights.Where(gn => gn.GameNightId == gameNightId).Include(gn => gn.Organiser).Include(gn => gn.PlayedGames).Include(gn => gn.Enrollments).FirstOrDefault();
         
     }
 }
