@@ -101,7 +101,7 @@ namespace BoardgameProject.UI.Controllers
 
                 int gameNightId = _gameNightRepository.AddGameNight(newGameNight, game1, game2, game3);
 
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("GameNightDetails", "GameNight", new {id = newGameNight.GameNightId});
             }
 
             return View(gameNightFormViewModel);
