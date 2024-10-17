@@ -33,7 +33,7 @@ namespace BoardgameProject.Controllers
             
             int userId = _userRepository.GetUserByIdentityKey(user.Id).UserId;
 
-            var gameNights = _gameNightRepository.GetAllGameNightsWhereNotTheOwner(userId).ToList();
+            var gameNights = _gameNightRepository.GetAllGameNightsForIndex(userId).ToList();
 
             return View(gameNights);
         }
