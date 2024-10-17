@@ -1,4 +1,5 @@
-﻿@{
+﻿@model IEnumerable<BoardgameProject.Domain.Models.Game>
+@{
 }
 
 
@@ -99,33 +100,32 @@
 
             <div class="form-floating">
                 <select class="form-select" id="sel1" name="sellist">
-                    <option>LoadedOption1</option>
-                    <option>LoadedOption2</option>
-                    <option>LoadedOption3</option>
-                    <option>LoadedOption4</option>
-                    <option>LoadedOption5</option>
+                    @foreach (BoardgameProject.Domain.Models.Game game in Model)
+                    {
+                        <option value="@game.GameId">@game.Name</option>
+                    }
                 </select>
                 <label for="sel1" class="form-label">Spellen (selecteer één):</label>
             </div>
 
             <div class="form-floating my-3">
                 <select class="form-select" id="sel1" name="sellist">
-                    <option>LoadedOption1</option>
-                    <option>LoadedOption2</option>
-                    <option>LoadedOption3</option>
-                    <option>LoadedOption4</option>
-                    <option>LoadedOption5</option>
+                    <option value="0">Geen spel</option>
+                    @foreach (BoardgameProject.Domain.Models.Game game in Model)
+                    {
+                        <option value="@game.GameId">@game.Name</option>
+                    }
                 </select>
                 <label for="sel1" class="form-label">Spellen (optioneel):</label>
             </div>
 
             <div class="form-floating">
                 <select class="form-select" id="sel1" name="sellist">
-                    <option>LoadedOption1</option>
-                    <option>LoadedOption2</option>
-                    <option>LoadedOption3</option>
-                    <option>LoadedOption4</option>
-                    <option>LoadedOption5</option>
+                    <option value="0">Geen spel</option>
+                    @foreach (BoardgameProject.Domain.Models.Game game in Model)
+                    {
+                        <option value="@game.GameId">@game.Name</option>
+                    }
                 </select>
                 <label for="sel1" class="form-label">Spellen (optioneel):</label>
             </div>
